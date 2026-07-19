@@ -1,9 +1,12 @@
 -- Time travel: Trino Iceberg connector использует `FOR VERSION AS OF
 -- <snapshot_id>` (эквивалент SQL:2011 `FOR SYSTEM_TIME AS OF` из задания,
--- но именно так это делается в Trino). snapshot_id — из 04_snapshots.sql,
--- первая строка (снапшот сразу после первого INSERT, 5 строк).
+-- но именно так это делается в Trino). snapshot_id — из 04_snapshots.sql.
+-- В списке снапшотов их три: 1) пустой, создан самим CREATE TABLE
+-- (0 строк), 2) сразу после первого INSERT (5 строк) — это и есть
+-- first_snapshot_id ниже, 3) после второго INSERT (10 строк, = текущее
+-- состояние).
 --
--- Замени :first_snapshot_id на реальный id перед запуском.
+-- Замени :first_snapshot_id на реальный id (2-й снапшот) перед запуском.
 SELECT count(*) AS rows_in_first_snapshot
 FROM iceberg.warehouse.customer_priority FOR VERSION AS OF :first_snapshot_id;
 
